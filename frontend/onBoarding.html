@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tinder Profile · Submission</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(145deg, #1e1c2a 0%, #2b2838 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.2rem;
+            margin: 0;
+        }
+
+        .luchira-card {
+            max-width: 680px;
+            width: 100%;
+            background: rgba(18, 16, 26, 0.9);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            background: #0f0e13;
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+            overflow: hidden;
+            border: 1px solid rgba(254, 89, 103, 0.2);
+        }
+
+        .profile-header {
+            background: radial-gradient(circle at 30% 20%, rgba(254, 89, 103, 0.25) 0%, rgba(20, 18, 28, 0) 70%),
+                        linear-gradient(168deg, #1f1d2b 0%, #13121a 100%);
+            padding: 2rem 1.8rem 1.5rem 1.8rem;
+            border-bottom: 1px solid rgba(254, 89, 103, 0.4);
+            position: relative;
+        }
+
+        .flame-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .flame-logo i {
+            font-size: 2.2rem;
+            background: linear-gradient(45deg, #fd267a, #ff6036);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 6px 10px rgba(253, 38, 122, 0.4));
+        }
+
+        .flame-logo span {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffd6d6, #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .header-desc {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-top: 8px;
+        }
+
+        .header-desc i {
+            color: #fe5c6c;
+            margin-right: 5px;
+        }
+
+        .gold-spark {
+            color: #ffb347;
+            background: rgba(255,180,70,0.15);
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 0.5px solid rgba(255,180,70,0.4);
+            backdrop-filter: blur(4px);
+        }
+
+        .form-container {
+            padding: 1.8rem 2rem 2.2rem;
+            background: #0c0b10;
+            background-image: radial-gradient(circle at 100% 0%, rgba(253, 38, 122, 0.03) 0%, transparent 50%);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #cac5dd;
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .input-group label i {
+            color: #fd4f6c;
+            font-size: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .input-group input, 
+        .input-group select, 
+        .input-group textarea {
+            background: #1e1c29;
+            border: 1.5px solid #2c293a;
+            border-radius: 34px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            color: white;
+            transition: all 0.2s ease;
+            outline: none;
+            resize: vertical;
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.4);
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            border-color: #fd4f6c;
+            background: #252233;
+            box-shadow: 0 0 0 4px rgba(253, 79, 108, 0.15), inset 0 2px 6px black;
+        }
+
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
+            color: #6a6580;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        .photo-zone {
+            background: #17151f;
+            border-radius: 28px;
+            padding: 1.5rem 1.2rem;
+            margin-bottom: 1.8rem;
+            border: 1px dashed rgba(253, 79, 108, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            transition: 0.2s;
+        }
+
+        .photo-zone:hover {
+            border-color: #fd4f6c;
+            background: #1d1a26;
+        }
+
+        .photo-prompt {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #f0e9ff;
+            font-weight: 600;
+        }
+
+        .photo-prompt i {
+            font-size: 1.9rem;
+            color: #ff8552;
+            filter: drop-shadow(0 0 8px #ff6036);
+        }
+
+        .mock-upload-btn {
+            background: linear-gradient(145deg, #fe3d5a, #fd1e4a);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 26px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 18px #fd1e4a4d;
+            transition: 0.15s;
+            border: 0.5px solid rgba(255,255,255,0.2);
+            letter-spacing: 0.7px;
+        }
+
+        .mock-upload-btn i {
+            font-size: 1.1rem;
+        }
+
+        .mock-upload-btn:hover {
+            background: linear-gradient(145deg, #fd1e4a, #fe3d5a);
+            transform: scale(1.02);
+            box-shadow: 0 10px 22px #f82c4e;
+            cursor: default;
+        }
+
+        .two-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .interests-title {
+            margin: 1rem 0 0.6rem 0;
+            color: #ddd6f0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chip-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .chip {
+            background: #27233b;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #eae4ff;
+            border: 1px solid #3a3452;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.1s;
+            box-shadow: 0 4px 6px #0000001a;
+        }
+
+        .chip i {
+            color: #fd4f6c;
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .chip:hover {
+            background: #fe3d5a;
+            border-color: #ff8e9b;
+            color: white;
+            cursor: default;
+        }
+
+        .chip:hover i {
+            color: white;
+        }
+
+        .bio-area textarea {
+            min-height: 110px;
+            border-radius: 28px !important;
+        }
+
+        .submit-tinder {
+            margin-top: 2.2rem;
+            width: 100%;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(98deg, #fd267a, #ff7854);
+            border: none;
+            border-radius: 100px;
+            padding: 18px 18px;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            box-shadow: 0 16px 30px #fd267a60, 0 0 0 1px rgba(255, 142, 142, 0.3) inset;
+            transition: all 0.18s;
+            border: none;
+            text-transform: uppercase;
+        }
+
+        .submit-btn i {
+            font-size: 1.6rem;
+            filter: drop-shadow(0 2px 4px black);
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(98deg, #fd4e7a, #ff9f6e);
+            transform: scale(1.01);
+            box-shadow: 0 22px 35px #fd267a80;
+            cursor: pointer;
+        }
+
+        .match-footer {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            color: #948bb5;
+            font-size: 0.8rem;
+            gap: 24px;
+            border-top: 1px solid #28243b;
+            padding-top: 1.2rem;
+        }
+
+        .match-footer span i {
+            margin-right: 5px;
+            color: #fd4f6c;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='white'><path d='M7 10l5 5 5-5z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            background-size: 22px;
+            padding-right: 48px !important;
+        }
+
+        @media (max-width: 500px) {
+            .two-cols {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .photo-zone {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+            .profile-header {
+                padding: 1.5rem 1.2rem;
+            }
+            .form-container {
+                padding: 1.5rem 1.2rem;
+            }
+        }
+
+        .like-badge {
+            background: rgba(255,72,100,0.2);
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            border: 0.5px solid #fd4f6c;
+            color: #ffb2bb;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.8) sepia(1) hue-rotate(300deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="luchira-card">
+        <div class="profile-header">
+            <div class="flame-logo">
+                <span>Luchira</span>
+            </div>
+            <div class="header-desc">
+                <span><i class="fas fa-bolt"></i> PROFILE SUBMISSION</span>
+            </div>
+        </div>
+          <div class="form-container">
+            <form >
+                <div class="input-group">
+                    <label><i class="fas fa-user-circle"></i> DISPLAY NAME</label>
+                    <input type="text" placeholder="Enter Your Name ..." value="" required>
+                </div>
+
+                <div class="two-cols">
+                    <div class="input-group">
+                        <label><i class="fas fa-calendar-alt"></i> AGE</label>
+                        <input type="number" placeholder="25" min="18" max="99" required>
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-map-pin"></i> LOCATION</label>
+                        <input type="text" placeholder="New York, NY" required>
+                    </div>
+                </div>
+
+                <div class="two-cols">
+                    <div class="input-group">
+                        <label><i class="fas fa-venus-mars"></i> GENDER</label>
+                        <select required>
+                            <option value="" disabled selected>— select —</option>
+                            <option>Man</option>
+                            <option>Woman</option>
+                            <option>Non-binary</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-heart"></i> SHOW ME</label>
+                        <select required>
+                            <option value="" disabled selected>— preference —</option>
+                            <option>Men</option>
+                            <option>Women</option>
+                            <option>Everyone</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="photo-zone">
+                    <div class="photo-prompt">
+                        <i class="fas fa-images"></i>
+                        <span style="font-weight: 700;">+ ADD PHOTOS</span>
+                        <span style="color: #ae9fd6; font-size: 0.8rem; margin-left: 5px;">max 9</span>
+                    </div>
+                    <div class="mock-upload-btn">
+                        <i class="fas fa-cloud-upload-alt"></i> UPLOAD
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
